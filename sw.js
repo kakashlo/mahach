@@ -1,5 +1,5 @@
 /* Игра без сети: страница, скрипт, шрифты и значки лежат в памяти браузера, голоса докладываются по мере игры */
-const V = 'mahach-d2adec7951', VO = 'mahach-voice-6d71c69451', CORE = ["./", "fonts.css", "app.webmanifest", "i48.png", "i192.png", "server.js?612ca73e", "game.js?3a3d9de7", "app.js?e91f06e1"];
+const V = 'mahach-8ab71510ab', VO = 'mahach-voice-6d71c69451', CORE = ["./", "fonts.css", "app.webmanifest", "i48.png", "i192.png", "server.js?612ca73e", "game.js?3a3d9de7", "app.js?e91f06e1"];
 self.addEventListener('install', e => e.waitUntil(caches.open(V).then(c => c.addAll(CORE.map(u => new Request(u, { cache: 'reload' })))).then(() => self.skipWaiting())));
 self.addEventListener('activate', e => e.waitUntil(caches.keys().then(k => Promise.all(k.filter(x => x.startsWith('mahach-') && x !== V && x !== VO).map(x => caches.delete(x)))).then(() => self.clients.claim())));
 async function page(q) { // сначала сеть, чтобы игра была свежей; нет сети или она спит – берём свою копию

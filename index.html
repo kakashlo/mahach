@@ -303,7 +303,7 @@ a.btn{display:grid;place-items:center;text-decoration:none;color:#fff}.ab b{font
   const but = (w, f) => { const k = document.createElement('button'); k.textContent = w; k.onclick = f; b.append(k); }, again = v => { try { const n = +sessionStorage.getItem('mahach.bad') || 0; if (v !== undefined) sessionStorage.setItem('mahach.bad', v); return n; } catch (e) { return 0; } };
   const bad = () => { clearTimeout(t); const own = typeof UI !== 'undefined', n = own ? again() : 0; b.className = 'bad'; p.textContent = T[own ? 6 : 4]; but(T[5], () => { if (own) again(n + 1); location.reload(); }); // скрипты пришли, а меню нет: мешает сохранение. Со второго раза даём начать заново, старое откладываем
     if (n > 0) but(T[7], () => { try { localStorage.setItem('mahach.old', localStorage.getItem('mahach.me') || ''); Object.keys(localStorage).forEach(k => { if (/^mahach\./.test(k) && !/\.(old|set|lang)$/.test(k)) localStorage.removeItem(k); }); } catch (e) { /* память закрыта */ } again(0); location.reload(); }); };
-  return function end(n = 0) { if (document.querySelector('#htop *')) { clearTimeout(t); b.className = 'off'; setTimeout(() => b.remove(), 260); } else if (typeof UI === 'undefined' || n > 50) bad(); else setTimeout(end, 100, n + 1); };
+  return function end(n = 0) { if (document.querySelector('#htop *')) { clearTimeout(t); b.className = 'off'; setTimeout(() => b.remove(), 260); return; } if (n === (typeof UI === 'undefined' ? 0 : 60)) bad(); setTimeout(end, 100, n + 1); }; // меню появилось позже – экран всё равно уйдёт сам
 })();</script>
 <main id="app">
   <div id="top">

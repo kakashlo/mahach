@@ -1,5 +1,5 @@
 /* Игра без сети: страница, скрипт, шрифты и значки лежат в памяти браузера, голоса докладываются по мере игры */
-const V = 'mahach-8ab71510ab', VO = 'mahach-voice-6d71c69451', CORE = ["./", "fonts.css", "app.webmanifest", "i48.png", "i192.png", "server.js?612ca73e", "game.js?3a3d9de7", "app.js?e91f06e1"];
+const V = 'mahach-bd09ae31d1', VO = 'mahach-voice-6d71c69451', CORE = ["./", "fonts.css", "app.webmanifest", "i48.png", "i192.png", "server.js?612ca73e", "game.js?3a3d9de7", "app.js?c5da5bb1"];
 self.addEventListener('install', e => e.waitUntil(caches.open(V).then(c => c.addAll(CORE.map(u => new Request(u, { cache: 'reload' })))).then(() => self.skipWaiting())));
 self.addEventListener('activate', e => e.waitUntil(caches.keys().then(k => Promise.all(k.filter(x => x.startsWith('mahach-') && x !== V && x !== VO).map(x => caches.delete(x)))).then(() => self.clients.claim())));
 async function page(q) { // сначала сеть, чтобы игра была свежей; нет сети или она спит – берём свою копию
@@ -7,6 +7,6 @@ async function page(q) { // сначала сеть, чтобы игра был�
 }
 async function voice(q) { const c = await caches.open(VO), hit = await c.match(q, { ignoreVary: true }); if (hit) return hit; const r = await fetch(q); if (r.status === 200) c.put(q, r.clone()).catch(() => 0); return r; }
 self.addEventListener('fetch', e => {
-  const q = e.request, u = new URL(q.url); if (q.method !== 'GET' || u.origin !== location.origin) return; if (q.mode === 'navigate') return e.respondWith(page(q)); if (q.headers.has('range')) return;
+  const q = e.request, u = new URL(q.url); if (q.method !== 'GET' || u.origin !== location.origin) return; if (q.mode === 'navigate') { if (/\/(index\.html)?$/.test(u.pathname) && !u.pathname.endsWith('/tg/')) e.respondWith(page(q)); return; } if (q.headers.has('range')) return;
   if (u.pathname.includes('/voice/')) return e.respondWith(voice(q)); e.respondWith(caches.open(V).then(c => c.match(q, { ignoreVary: true })).then(r => r || fetch(q)));
 });

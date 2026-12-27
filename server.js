@@ -5,3 +5,9 @@ window.MAHACH_WEB = window.MAHACH_LINK; // сюда ведёт ссылка с �
 window.MAHACH_STAT = 1; // общий счётчик посещений, см. app.js
 window.MAHACH_CAME = /^#[dryk][=_]/.test(location.hash); // пришёл по ссылке друга
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); window.MAHACH_ASK = e; }); // браузер готов поставить значок: попросим, когда человек уже поиграл
+/* заход до загрузки игры: если таких заметно больше, чем открытий (open), люди не дожидаются загрузки. Кто это был, не пишет */
+{
+  let a = {}; try { a = JSON.parse(localStorage.getItem('mahach.me')) || {}; } catch (e) { /* память закрыта */ }
+  const N = window.MAHACH_NET, u = { '.sv': { increment: 1 } }, t = /musical_ly|Bytedance|TikTok|trill/i.test(navigator.userAgent) || /tiktok|musically/.test(document.referrer);
+  if (location.hash !== '#stat' && navigator.doNotTrack !== '1' && !navigator.globalPrivacyControl && !(a.set && a.set.net === false)) fetch(`${N.db}/s/${Math.floor(Date.now() / 864e5)}.json?print=silent&x-http-method-override=PATCH${N.ns ? '&ns=' + N.ns : ''}`, { method: 'POST', body: JSON.stringify(t ? { hit: u, hit_tt: u } : { hit: u }), keepalive: true }).catch(() => 0);
+}

@@ -1,6 +1,6 @@
 /* Игра внутри Телеграма (мини-приложение): во весь экран, кнопка «назад», отклик на удары, «Поделиться» через чаты Телеграма */
 {
-  const T = window.Telegram && window.Telegram.WebApp, HOME = window.MAHACH_TG ? 'https://t.me/' + window.MAHACH_TG : 'https://t.me/kakashlo_m'; // пока у игры нет своей ссылки t.me/бот/имя, «Поделиться» ведёт на канал
+  const T = window.Telegram && window.Telegram.WebApp, HOME = window.MAHACH_TG ? 'https://t.me/' + window.MAHACH_TG + (window.MAHACH_TG.includes('/') ? '' : '?startapp') : 'https://t.me/kakashlo_m'; // пока у игры нет своей ссылки t.me/бот/имя, «Поделиться» ведёт на канал
   if (T && T.initData !== undefined && T.platform !== 'unknown') {
     const can = v => !T.isVersionAtLeast || T.isVersionAtLeast(v), go = (f, ...a) => { try { return f && f.apply(T, a); } catch (e) { /* старый Телеграм */ } };
     go(T.ready); go(T.expand); if (can('7.7')) go(T.disableVerticalSwipes); if (can('6.9')) { go(T.setHeaderColor, '#1C4FE0'); go(T.setBackgroundColor, '#1C4FE0'); }

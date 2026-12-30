@@ -3,6 +3,7 @@ window.MAHACH_NET = { db: 'https://mahach-8d60f-default-rtdb.europe-west1.fireba
 window.MAHACH_LINK = 'https://kakashlo.github.io/mahach/';
 window.MAHACH_WEB = window.MAHACH_LINK; // сюда ведёт ссылка с прогрессом, откуда бы её ни отправили
 window.MAHACH_STAT = 1; // общий счётчик посещений, см. app.js
+window.MAHACH_GO = 1; // новичок сразу попадает в первую драку, без меню. Меню нужно для проверки: ?menu=1
 window.MAHACH_CAME = /^#[dryk][=_]/.test(location.hash); // пришёл по ссылке друга
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); window.MAHACH_ASK = e; }); // браузер готов поставить значок: попросим, когда человек уже поиграл
 /* заход до загрузки игры: если таких заметно больше, чем открытий (open), люди не дожидаются загрузки. Кто это был, не пишет */
